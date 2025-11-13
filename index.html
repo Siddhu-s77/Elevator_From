@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevator Configuration Form</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <form id="elevatorForm" class="form-wrapper">
+            <h1 class="form-title">Elevator Configuration Form</h1>
+            
+            <!-- Product Selection Section -->
+            <div class="form-section">
+                <h2 class="section-title">Product Selection <span class="required">*</span></h2>
+                <div class="field-group">
+                    <label for="product" class="field-label">Select Product Type</label>
+                    <select id="product" name="product" class="form-input" required>
+                        <option value="">-- Please Select --</option>
+                        <option value="mrl-rope">MRL (Rope)</option>
+                        <option value="mrl-belt">MRL (Belt)</option>
+                        <option value="gx5-pit-mr">GX5 (With pit and MR)</option>
+                        <option value="gx630-belt">GX630 (Belt)</option>
+                        <option value="gx630-rope">GX630 (ROPE)</option>
+                        <option value="hydraulic">Hydraulic</option>
+                        <option value="pneumatic">Pneumatic</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Door Type Selection Section -->
+            <div class="form-section">
+                <h2 class="section-title">Door Type Selection <span class="required">*</span></h2>
+                <div class="field-group">
+                    <label for="doorType" class="field-label">Select Door Type</label>
+                    <select id="doorType" name="doorType" class="form-input" required>
+                        <option value="">-- Please Select --</option>
+                        <option value="swing-door">Swing Door</option>
+                        <option value="collapsible">Collapsible</option>
+                        <option value="collapsible-shutter">Collapsible with Shutter</option>
+                        <option value="telescopic-manual">Telescopic Manual</option>
+                        <option value="telescopic-automatic">Telescopic Automatic</option>
+                        <option value="central-opening">Central Opening</option>
+                        <option value="one-side-opening">One Side Opening</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Customer Details Section -->
+            <div class="form-section">
+                <h2 class="section-title">Customer Details</h2>
+                
+                <div class="field-group">
+                    <label class="field-label">Full Name <span class="required">*</span></label>
+                    <div class="name-fields">
+                        <div class="name-field">
+                            <input type="text" id="firstName" name="firstName" class="form-input" placeholder="First Name" required>
+                            <label for="firstName" class="input-label">First Name</label>
+                        </div>
+                        <div class="name-field">
+                            <input type="text" id="lastName" name="lastName" class="form-input" placeholder="Last Name" required>
+                            <label for="lastName" class="input-label">Last Name</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Address <span class="required">*</span></label>
+                    <input type="text" id="streetAddress1" name="streetAddress1" class="form-input" placeholder="Street Address" required>
+                    <input type="text" id="streetAddress2" name="streetAddress2" class="form-input" placeholder="Street Address Line 2">
+                    <div class="address-row">
+                        <input type="text" id="city" name="city" class="form-input" placeholder="City" required>
+                        <input type="text" id="state" name="state" class="form-input" placeholder="State / Province" required>
+                        <input type="text" id="postalCode" name="postalCode" class="form-input" placeholder="Postal / Zip Code" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Information Section -->
+            <div class="form-section">
+                <h2 class="section-title">Contact Information</h2>
+                
+                <div class="field-group">
+                    <label for="phone" class="field-label">Phone Number <span class="required">*</span></label>
+                    <input type="tel" id="phone" name="phone" class="form-input" placeholder="(000) 000-0000" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="email" class="field-label">E-mail <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="example@example.com" required>
+                </div>
+            </div>
+
+            <!-- Additional Information Section -->
+            <div class="form-section">
+                <h2 class="section-title">Additional Information</h2>
+                
+                <div class="field-group">
+                    <label for="hearAbout" class="field-label">How did you hear about us? <span class="required">*</span></label>
+                    <select id="hearAbout" name="hearAbout" class="form-input" required>
+                        <option value="">-- Please Select --</option>
+                        <option value="newspaper">Newspaper</option>
+                        <option value="internet">Internet</option>
+                        <option value="referral">Referral</option>
+                        <option value="social-media">Social Media</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="feedback" class="field-label">Feedback about us</label>
+                    <textarea id="feedback" name="feedback" class="form-input textarea" rows="4" placeholder="Enter your feedback here..."></textarea>
+                </div>
+
+                <div class="field-group">
+                    <label for="suggestions" class="field-label">Suggestions if any for further Improvement</label>
+                    <textarea id="suggestions" name="suggestions" class="form-input textarea" rows="4" placeholder="Enter your suggestions here..."></textarea>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Will you be willing to recommend us?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="recommend" value="yes" checked>
+                            <span>Yes</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="recommend" value="no">
+                            <span>No</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="recommend" value="maybe">
+                            <span>Maybe</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-actions">
+                <button type="submit" class="submit-btn">Submit Form</button>
+            </div>
+        </form>
+
+        <!-- Success Message (hidden by default) -->
+        <div id="successMessage" class="success-message hidden">
+            <div class="success-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
+                </svg>
+            </div>
+            <h2 class="success-title">Thank You!</h2>
+            <p class="success-text">Your submission has been received.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
