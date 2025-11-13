@@ -18,22 +18,40 @@ document.addEventListener('DOMContentLoaded', function() {
             data[key] = value;
         });
 
-        // Log form data (in a real application, you would send this to a server)
-        console.log('Form submitted with data:', data);
+        // Show loading state
+        const submitBtn = form.querySelector('.submit-btn');
+        const originalBtnText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
 
-        // Hide form and show success message
-        form.style.display = 'none';
-        successMessage.classList.remove('hidden');
-
-        // Optional: Scroll to success message
-        successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-        // Optional: Reset form after 5 seconds (for demo purposes)
-        // setTimeout(() => {
-        //     form.reset();
-        //     form.style.display = 'block';
-        //     successMessage.classList.add('hidden');
-        // }, 5000);
+        // Send form data to Flask backend
+        fetch('/submit', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(result => {
+            if (result.success) {
+                // Hide form and show success message
+                form.style.display = 'none';
+                successMessage.classList.remove('hidden');
+                successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                // Show error message
+                alert('Error: ' + (result.error || 'Failed to submit form. Please try again.'));
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalBtnText;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error submitting form. Please check your connection and try again.');
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+        });
     });
 
     // Phone number formatting
