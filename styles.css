@@ -172,12 +172,6 @@ body {
     transform: translateY(0);
 }
 
-.submit-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-    transform: none;
-}
-
 /* Success Message Styles */
 .success-message {
     background: white;
