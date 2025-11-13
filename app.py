@@ -198,19 +198,27 @@ def submit_form():
                 'error': f'Missing required fields: {", ".join(missing_fields)}'
             }), 400
         
-        # Send email
-        email_sent = send_email(data)
+        # Check if email configuration is available
+        email_enabled = SMTP_USERNAME and SMTP_PASSWORD and ADMIN_EMAIL
         
-        if email_sent:
-            return jsonify({
-                'success': True,
-                'message': 'Form submitted successfully! Email sent to admin.'
-            }), 200
+        # Try to send email if configuration is available
+        email_sent = False
+        if email_enabled:
+            email_sent = send_email(data)
+            if email_sent:
+                message = 'Form submitted successfully! Email sent to admin.'
+            else:
+                message = 'Form submitted successfully! (Email sending failed, but form data was saved)'
         else:
-            return jsonify({
-                'success': False,
-                'error': 'Failed to send email. Please check server configuration.'
-            }), 500
+            # Email not configured, but form submission is still successful
+            print(f"📝 Form submitted (Email not configured): {data.get('firstName', '')} {data.get('lastName', '')}")
+            message = 'Form submitted successfully!'
+        
+        return jsonify({
+            'success': True,
+            'message': message,
+            'email_sent': email_sent
+        }), 200
             
     except Exception as e:
         return jsonify({
@@ -219,11 +227,13 @@ def submit_form():
         }), 500
 
 if __name__ == '__main__':
-    # Check if email configuration is set
+    # Check if email configuration is set (informational only)
     if not SMTP_USERNAME or not SMTP_PASSWORD or not ADMIN_EMAIL:
-        print("⚠️  WARNING: Email configuration not set!")
-        print("Please create a .env file with SMTP_USERNAME, SMTP_PASSWORD, and ADMIN_EMAIL")
-        print("See .env.example for reference")
+        print("ℹ️  INFO: Email configuration not set - Form will work but emails won't be sent")
+        print("To enable email notifications, create a .env file with SMTP_USERNAME, SMTP_PASSWORD, and ADMIN_EMAIL")
+        print("See config_example.txt for reference")
+    else:
+        print("✅ Email configuration loaded successfully")
     
     app.run(debug=True, host='0.0.0.0', port=5000)
 
