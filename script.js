@@ -36,38 +36,74 @@ document.addEventListener('DOMContentLoaded', function() {
         // }, 5000);
     });
 
-    // Phone number formatting
-    const phoneInput = document.getElementById('phone');
-    phoneInput.addEventListener('input', function(e) {
-        let value = e.target.value.replace(/\D/g, '');
-        if (value.length > 0) {
-            if (value.length <= 3) {
-                value = `(${value}`;
-            } else if (value.length <= 6) {
-                value = `(${value.slice(0, 3)}) ${value.slice(3)}`;
+    // Region dropdown - show/hide Other input field
+    const regionSelect = document.getElementById('region');
+    const regionOtherInput = document.getElementById('regionOther');
+    if (regionSelect && regionOtherInput) {
+        regionSelect.addEventListener('change', function() {
+            if (this.value === 'other') {
+                regionOtherInput.classList.remove('hidden');
+                regionOtherInput.setAttribute('required', 'required');
             } else {
-                value = `(${value.slice(0, 3)}) ${value.slice(3, 6)}-${value.slice(6, 10)}`;
+                regionOtherInput.classList.add('hidden');
+                regionOtherInput.removeAttribute('required');
+                regionOtherInput.value = '';
             }
-        }
+        });
+    }
+
+    // Contact number formatting
+    const contactInput = document.getElementById('customerContact');
+    if (contactInput) {
+        contactInput.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
         e.target.value = value;
     });
+    }
 
     // Add visual feedback for required fields
     const requiredInputs = form.querySelectorAll('[required]');
     requiredInputs.forEach(input => {
         input.addEventListener('blur', function() {
+            if (this.type === 'radio') {
+                // For radio buttons, check if any in the group is selected
+                const radioGroup = form.querySelectorAll(`input[name="${this.name}"]`);
+                const isSelected = Array.from(radioGroup).some(radio => radio.checked);
+                if (!isSelected) {
+                    radioGroup.forEach(radio => {
+                        radio.style.outline = '2px solid #e74c3c';
+                    });
+                } else {
+                    radioGroup.forEach(radio => {
+                        radio.style.outline = '';
+                    });
+                }
+            } else {
             if (this.value.trim() === '') {
                 this.style.borderColor = '#e74c3c';
             } else {
-                this.style.borderColor = '#4a90e2';
+                    this.style.borderColor = '#7b2cbf';
+                }
             }
         });
 
+        if (input.type !== 'radio') {
         input.addEventListener('input', function() {
             if (this.value.trim() !== '') {
-                this.style.borderColor = '#4a90e2';
+                    this.style.borderColor = '#7b2cbf';
             }
+            });
+        }
+    });
+
+    // Handle radio button selection
+    const radioButtons = form.querySelectorAll('input[type="radio"]');
+    radioButtons.forEach(radio => {
+        radio.addEventListener('change', function() {
+            const radioGroup = form.querySelectorAll(`input[name="${this.name}"]`);
+            radioGroup.forEach(r => {
+                r.style.outline = '';
+            });
         });
     });
 });
-
